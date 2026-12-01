@@ -63,14 +63,16 @@ public class ConfirmAttendeeAction extends AbstractAction {
 		contactScrllPn.setBorder(UI.STANDARD_BORDER);
 
 		String attName = nameTxtFld.getText();
-		if (attDialog.getContactTxtArea().getText() != null)
+		if (attDialog.getContactTxtArea().getText() != null) {
 			attContact = attDialog.getContactTxtArea().getText();
-		else
+		} else
 			attContact = "";
 
 		Role attRole = roles[attDialog.getRoleBox().getSelectedIndex()];
 
 		boolean nameMissing = false;
+		boolean nameTooLong = false;
+		boolean contInfTooLong = false;
 
 		String message = "";
 
@@ -78,9 +80,25 @@ public class ConfirmAttendeeAction extends AbstractAction {
 			nameMissing = true;
 		}
 
+		if (attName.trim().length() >= 100) {
+			nameTooLong = true;
+		}
+
+		if (attDialog.getContactTxtArea().getText().length() >= 1000) {
+			contInfTooLong = true;
+		}
+
 		if (nameMissing) {
 			message = translate("Please enter the name of the attendee.");
 
+			attDialog.setMessage(message);
+			nameTxtFld.setBorder(UI.MARKED_BORDER_INLINE);
+		} else if (nameTooLong) {
+			message = translate("Name is too long.");
+			attDialog.setMessage(message);
+			nameTxtFld.setBorder(UI.MARKED_BORDER_INLINE);
+		} else if (contInfTooLong) {
+			message = translate("Contact information is too long.");
 			attDialog.setMessage(message);
 			nameTxtFld.setBorder(UI.MARKED_BORDER_INLINE);
 		} else {
