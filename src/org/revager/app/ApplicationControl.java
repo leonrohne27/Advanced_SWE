@@ -45,7 +45,7 @@ public class ApplicationControl {
 	/**
 	 * Instantiates a new application control.
 	 */
-	ApplicationControl() {
+	public ApplicationControl() {
 		super();
 	}
 
@@ -155,19 +155,20 @@ public class ApplicationControl {
 	 * Store review.
 	 * 
 	 * @param filePath
-	 *            the file path
+	 *                 the file path
 	 * 
 	 * @throws ResiIOException
-	 *             the resi io exception
+	 *                              the resi io exception
 	 * @throws IOException
-	 *             Signals that an I/O exception has occurred.
+	 *                              Signals that an I/O exception has occurred.
 	 * @throws ApplicationException
-	 *             the application exception
+	 *                              the application exception
 	 */
 	public synchronized void storeReview(String filePath) throws ResiIOException, IOException, ApplicationException {
 		if (filePath.startsWith(Data.getInstance().getAppData().getAppDataPath())) {
 			throw new ApplicationException(
-					translate("It is not possible to store and open application data. Please choose another location."));
+					translate(
+							"It is not possible to store and open application data. Please choose another location."));
 		}
 
 		if (!filePath.trim().equals("") && !filePath.toLowerCase().trim().endsWith(ENDING_ZIP)
@@ -199,19 +200,20 @@ public class ApplicationControl {
 	 * Load review.
 	 * 
 	 * @param filePath
-	 *            the file path
+	 *                 the file path
 	 * 
 	 * @throws ResiIOException
-	 *             the resi io exception
+	 *                              the resi io exception
 	 * @throws IOException
-	 *             Signals that an I/O exception has occurred.
+	 *                              Signals that an I/O exception has occurred.
 	 * @throws ApplicationException
-	 *             the application exception
+	 *                              the application exception
 	 */
 	public synchronized void loadReview(String filePath) throws ResiIOException, IOException, ApplicationException {
 		if (filePath.startsWith(Data.getInstance().getAppData().getAppDataPath())) {
 			throw new ApplicationException(
-					translate("It is not possible to store and open application data. Please choose another location."));
+					translate(
+							"It is not possible to store and open application data. Please choose another location."));
 		}
 
 		if (filePath.toLowerCase().trim().endsWith(ENDING_ZIP)) {
@@ -245,10 +247,10 @@ public class ApplicationControl {
 	 * Store review as xml.
 	 * 
 	 * @param filePath
-	 *            the file path
+	 *                 the file path
 	 * 
 	 * @throws ResiIOException
-	 *             the resi io exception
+	 *                         the resi io exception
 	 */
 	private void storeReviewAsXML(String filePath) throws ResiIOException {
 		io.storeReview(filePath);
@@ -258,12 +260,12 @@ public class ApplicationControl {
 	 * Store review as zip.
 	 * 
 	 * @param filePath
-	 *            the file path
+	 *                 the file path
 	 * 
 	 * @throws ResiIOException
-	 *             the resi io exception
+	 *                         the resi io exception
 	 * @throws IOException
-	 *             Signals that an I/O exception has occurred.
+	 *                         Signals that an I/O exception has occurred.
 	 */
 	private void storeReviewAsZIP(String filePath) throws ResiIOException, IOException {
 		io.storeReview(REVIEW_FILE.getPath());
@@ -279,10 +281,10 @@ public class ApplicationControl {
 	 * Load review from xml.
 	 * 
 	 * @param filePath
-	 *            the file path
+	 *                 the file path
 	 * 
 	 * @throws ResiIOException
-	 *             the resi io exception
+	 *                         the resi io exception
 	 */
 	private void loadReviewFromXML(String filePath) throws ResiIOException {
 		clearReview();
@@ -294,12 +296,12 @@ public class ApplicationControl {
 	 * Load review from zip.
 	 * 
 	 * @param filePath
-	 *            the file path
+	 *                 the file path
 	 * 
 	 * @throws ResiIOException
-	 *             the resi io exception
+	 *                         the resi io exception
 	 * @throws IOException
-	 *             Signals that an I/O exception has occurred.
+	 *                         Signals that an I/O exception has occurred.
 	 */
 	private void loadReviewFromZIP(String filePath) throws ResiIOException, IOException {
 		clearReview();
@@ -319,9 +321,9 @@ public class ApplicationControl {
 	 * Backup review.
 	 * 
 	 * @throws ResiIOException
-	 *             the resi io exception
+	 *                         the resi io exception
 	 * @throws DataException
-	 *             the data exception
+	 *                         the data exception
 	 */
 	public synchronized void backupReview() throws ResiIOException, DataException {
 		io.storeReviewBackup();
@@ -331,9 +333,9 @@ public class ApplicationControl {
 	 * Restore backuped review.
 	 * 
 	 * @throws ResiIOException
-	 *             the resi io exception
+	 *                         the resi io exception
 	 * @throws DataException
-	 *             the data exception
+	 *                         the data exception
 	 */
 	public synchronized void restoreReview() throws ResiIOException, DataException {
 		if (isReviewRestorable()) {
