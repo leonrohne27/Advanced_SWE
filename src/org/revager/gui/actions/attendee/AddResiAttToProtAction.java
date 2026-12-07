@@ -1,26 +1,29 @@
 /* 
- * Copyright 2009 Davide Casciato, Sandra Reich, Johannes Wettinger
- * 
- * This file is part of Resi.
- *
- * Resi is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * Resi is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with Resi. If not, see <http://www.gnu.org/licenses/>.
- */
+* Copyright 2009 Davide Casciato, Sandra Reich, Johannes Wettinger
+* 
+* This file is part of Resi.
+*
+* Resi is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* Resi is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with Resi. If not, see <http://www.gnu.org/licenses/>.
+*/
 package org.revager.gui.actions.attendee;
+
+import static org.revager.app.model.Data.translate;
 
 import java.awt.event.ActionEvent;
 
 import javax.swing.AbstractAction;
+import javax.swing.JOptionPane;
 import javax.xml.datatype.Duration;
 
 import org.revager.app.Application;
@@ -54,6 +57,15 @@ public class AddResiAttToProtAction extends AbstractAction {
 			String attId = popup.getAttendeeIds().get(popup.getAttendeeBx().getSelectedIndex());
 
 			localAtt = Application.getInstance().getAttendeeMgmt().getAttendee(Integer.parseInt(attId));
+
+			if (Application.getInstance().getProtocolMgmt().isAttendee(localAtt, prot)) {
+				JOptionPane.showMessageDialog(
+						UI.getInstance().getProtocolFrame(),
+						translate("This attendee is already part of the current meeting."),
+						translate("Information"),
+						JOptionPane.INFORMATION_MESSAGE);
+				return;
+			}
 
 			Application.getInstance().getProtocolMgmt().addAttendee(localAtt, prep, prot);
 			UI.getInstance().getProtocolFrame().getPatm().setProtocol(prot);

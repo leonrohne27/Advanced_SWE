@@ -1,31 +1,28 @@
 /* 
- * Copyright 2009 Davide Casciato, Sandra Reich, Johannes Wettinger
- * 
- * This file is part of Resi.
- *
- * Resi is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * Resi is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with Resi. If not, see <http://www.gnu.org/licenses/>.
- */
+* Copyright 2009 Davide Casciato, Sandra Reich, Johannes Wettinger
+* 
+* This file is part of Resi.
+*
+* Resi is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* Resi is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with Resi. If not, see <http://www.gnu.org/licenses/>.
+*/
 package org.revager.gui.actions.attendee;
 
 import static org.revager.app.model.Data.translate;
 
 import java.awt.event.ActionEvent;
 
-import javax.swing.AbstractAction;
-import javax.swing.JOptionPane;
-import javax.swing.JScrollPane;
-import javax.swing.JTextField;
+import javax.swing.*;
 
 import org.revager.app.Application;
 import org.revager.app.model.Data;
@@ -68,18 +65,43 @@ public class ConfirmAttendeeAction extends AbstractAction {
 		else
 			attContact = "";
 
+		JComboBox roleBox = attDialog.getRoleBox();
+		int roleIndex = roleBox.getSelectedIndex();
+		if (roleIndex < 0 || roleIndex >= roles.length) {
+			attDialog.setMessage(translate("Please select a valid role"));
+			return;
+		}
 		Role attRole = roles[attDialog.getRoleBox().getSelectedIndex()];
 
 		boolean nameMissing = false;
+		boolean nameTooLong = false;
+		boolean contactTooLong = false;
 
 		String message = "";
+
+		if (attContact.trim().length() >= 1000) {
+			contactTooLong = true;
+		}
 
 		if (attName.trim().equals("")) {
 			nameMissing = true;
 		}
+		if (attName.trim().length() >= 100) {
+			nameTooLong = true;
+		}
 
 		if (nameMissing) {
 			message = translate("Please enter the name of the attendee.");
+
+			attDialog.setMessage(message);
+			nameTxtFld.setBorder(UI.MARKED_BORDER_INLINE);
+		} else if (nameTooLong) {
+			message = translate("Name of the attendee is too long");
+
+			attDialog.setMessage(message);
+			nameTxtFld.setBorder(UI.MARKED_BORDER_INLINE);
+		} else if (contactTooLong) {
+			message = translate("Contact of the attendee is too long");
 
 			attDialog.setMessage(message);
 			nameTxtFld.setBorder(UI.MARKED_BORDER_INLINE);

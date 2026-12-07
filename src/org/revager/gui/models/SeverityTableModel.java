@@ -1,26 +1,30 @@
 /* 
- * Copyright 2009 Davide Casciato, Sandra Reich, Johannes Wettinger
- * 
- * This file is part of Resi.
- *
- * Resi is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * Resi is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with Resi. If not, see <http://www.gnu.org/licenses/>.
- */
+* Copyright 2009 Davide Casciato, Sandra Reich, Johannes Wettinger
+* 
+* This file is part of Resi.
+*
+* Resi is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* Resi is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with Resi. If not, see <http://www.gnu.org/licenses/>.
+*/
 package org.revager.gui.models;
 
+import static org.revager.app.model.Data.translate;
+
 import javax.swing.table.AbstractTableModel;
+import javax.swing.JOptionPane;
 
 import org.revager.app.Application;
+import org.revager.gui.UI;
 
 /**
  * The Class SeverityTableModel.
@@ -74,6 +78,16 @@ public class SeverityTableModel extends AbstractTableModel {
 	 */
 	@Override
 	public void setValueAt(Object insertion, int row, int column) {
+		if (insertion.toString().trim().isEmpty()) {
+			JOptionPane.showMessageDialog(
+					UI.getInstance().getManageSeveritiesDialog(),
+					translate("Severity must not be blank"),
+					translate("Information"),
+					JOptionPane.INFORMATION_MESSAGE);
+
+			return;
+		}
+
 		String currSev = Application.getInstance().getSeverityMgmt().getSeverities().get(row);
 
 		Application.getInstance().getSeverityMgmt().editSeverity(currSev, insertion.toString());

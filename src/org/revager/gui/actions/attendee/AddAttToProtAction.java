@@ -1,21 +1,21 @@
 /* 
- * Copyright 2009 Davide Casciato, Sandra Reich, Johannes Wettinger
- * 
- * This file is part of Resi.
- *
- * Resi is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * Resi is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with Resi. If not, see <http://www.gnu.org/licenses/>.
- */
+* Copyright 2009 Davide Casciato, Sandra Reich, Johannes Wettinger
+* 
+* This file is part of Resi.
+*
+* Resi is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* Resi is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with Resi. If not, see <http://www.gnu.org/licenses/>.
+*/
 package org.revager.gui.actions.attendee;
 
 import static org.revager.app.model.Data.translate;
@@ -23,6 +23,7 @@ import static org.revager.app.model.Data.translate;
 import java.awt.event.ActionEvent;
 
 import javax.swing.AbstractAction;
+import javax.swing.JOptionPane;
 import javax.xml.datatype.Duration;
 
 import org.revager.app.Application;
@@ -45,7 +46,8 @@ public class AddAttToProtAction extends AbstractAction {
 	 */
 	@Override
 	public void actionPerformed(ActionEvent arg0) {
-		AddAttToFLPopupWindow popup = new AddAttToFLPopupWindow(UI.getInstance().getProtocolFrame(), translate("Add Attendee"),
+		AddAttToFLPopupWindow popup = new AddAttToFLPopupWindow(UI.getInstance().getProtocolFrame(),
+				translate("Add Attendee"),
 				false);
 		popup.setVisible(true);
 
@@ -62,6 +64,15 @@ public class AddAttToProtAction extends AbstractAction {
 			localAtt.setRole(popup.getAttRole());
 			Protocol prot = UI.getInstance().getProtocolFrame().getCurrentProt();
 			Attendee newAtt = Application.getInstance().getAttendeeMgmt().addAttendee(localAtt);
+			if (newAtt == null) {
+				JOptionPane.showMessageDialog(
+						UI.getInstance().getProtocolFrame(),
+						translate("An attendee with the given information already exists."),
+						translate("Information"),
+						JOptionPane.INFORMATION_MESSAGE);
+				return;
+			}
+
 			Application.getInstance().getProtocolMgmt().addAttendee(newAtt, dur, prot);
 			UI.getInstance().getProtocolFrame().getPatm().setProtocol(prot);
 			UI.getInstance().getProtocolFrame().getPatm().fireTableDataChanged();

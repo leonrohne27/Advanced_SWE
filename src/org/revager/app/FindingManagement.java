@@ -88,7 +88,7 @@ public class FindingManagement {
 	 * Returns the list of findings of the given protocol.
 	 * 
 	 * @param prot
-	 *            the prot
+	 *             the prot
 	 * 
 	 * @return list of findings
 	 */
@@ -100,7 +100,7 @@ public class FindingManagement {
 	 * Returns the finding with the given id; otherwise null
 	 * 
 	 * @param finding
-	 *            id
+	 *                id
 	 * 
 	 * @return finding
 	 */
@@ -118,7 +118,7 @@ public class FindingManagement {
 	 * Returns the number of findings of the given protocol.
 	 * 
 	 * @param prot
-	 *            the prot
+	 *             the prot
 	 * 
 	 * @return number of findings
 	 */
@@ -130,11 +130,11 @@ public class FindingManagement {
 	 * Adds the given finding to the review.
 	 * 
 	 * @param description
-	 *            the description
+	 *                    the description
 	 * @param severity
-	 *            the severity
+	 *                    the severity
 	 * @param prot
-	 *            the protocol
+	 *                    the protocol
 	 * 
 	 * @return the added finding
 	 */
@@ -149,18 +149,28 @@ public class FindingManagement {
 	 * Adds the finding to the given protocol.
 	 * 
 	 * @param find
-	 *            the finding
+	 *             the finding
 	 * @param prot
-	 *            the protocol
+	 *             the protocol
 	 * 
 	 * @return the added finding
 	 */
 	public Finding addFinding(Finding find, Protocol prot) {
+
+		if (find == null) {
+			throw new IllegalArgumentException("Invalid null value for Finding.");
+		}
+
+		if (prot == null) {
+			throw new IllegalArgumentException("Invalid null value for Protocol.");
+		}
+
 		if (prot.addFinding(find)) {
 			find.setId(getLastId() + 1);
 			resiData.fireDataChanged();
 			return find;
 		}
+
 		return null;
 	}
 
@@ -168,9 +178,9 @@ public class FindingManagement {
 	 * Removes the finding from the given protocol.
 	 * 
 	 * @param find
-	 *            the finding to remove
+	 *             the finding to remove
 	 * @param prot
-	 *            the protocol
+	 *             the protocol
 	 */
 	public void removeFinding(Finding find, Protocol prot) {
 		prot.removeFinding(find);
@@ -181,7 +191,7 @@ public class FindingManagement {
 	 * Checks if the given finding is empty.
 	 * 
 	 * @param find
-	 *            the finding to check
+	 *             the finding to check
 	 * 
 	 * @return true, if the given finding is empty
 	 */
@@ -198,7 +208,7 @@ public class FindingManagement {
 	 * Checks if the given finding is not complete.
 	 * 
 	 * @param find
-	 *            the finding to check
+	 *             the finding to check
 	 * 
 	 * @return true, if the given finding is not complete
 	 */
@@ -210,7 +220,7 @@ public class FindingManagement {
 	 * Returns the localized severity
 	 * 
 	 * @param find
-	 *            The finding
+	 *             The finding
 	 * @return The localized severity
 	 */
 	public String getLocalizedSeverity(Finding find) {
@@ -221,9 +231,9 @@ public class FindingManagement {
 	 * Sets the localized severity
 	 * 
 	 * @param find
-	 *            The finding
+	 *                 The finding
 	 * @param severity
-	 *            The localized severity
+	 *                 The localized severity
 	 */
 	public void setLocalizedSeverity(Finding find, String severity) {
 		String defLangSev = Data.getDefLangSeverity(severity);
@@ -234,7 +244,7 @@ public class FindingManagement {
 	 * Returns the list of references of the given finding.
 	 * 
 	 * @param find
-	 *            the finding
+	 *             the finding
 	 * 
 	 * @return the references if the given finding
 	 */
@@ -246,9 +256,9 @@ public class FindingManagement {
 	 * Adds a reference to the list of references of the given finding.
 	 * 
 	 * @param ref
-	 *            the reference to add
+	 *             the reference to add
 	 * @param find
-	 *            the finding
+	 *             the finding
 	 */
 	public void addReference(String ref, Finding find) {
 		if (find.addReference(ref)) {
@@ -260,9 +270,9 @@ public class FindingManagement {
 	 * Removes a reference from the list of references of the given finding.
 	 * 
 	 * @param ref
-	 *            the reference to remove
+	 *             the reference to remove
 	 * @param find
-	 *            the finding
+	 *             the finding
 	 */
 	public void removeReference(String ref, Finding find) {
 		find.removeReference(ref);
@@ -273,11 +283,11 @@ public class FindingManagement {
 	 * Edits the given old reference.
 	 * 
 	 * @param find
-	 *            the finding
+	 *               the finding
 	 * @param oldRef
-	 *            the old reference
+	 *               the old reference
 	 * @param newRef
-	 *            the new reference
+	 *               the new reference
 	 */
 	public void editReference(String oldRef, String newRef, Finding find) {
 		if (find.updateReference(oldRef, newRef)) {
@@ -289,7 +299,7 @@ public class FindingManagement {
 	 * Returns the list of external references of the given finding.
 	 * 
 	 * @param find
-	 *            the finding
+	 *             the finding
 	 * 
 	 * @return the list of files
 	 */
@@ -308,9 +318,9 @@ public class FindingManagement {
 	 * the given finding.
 	 * 
 	 * @param file
-	 *            the file
+	 *             the file
 	 * @param find
-	 *            the finding
+	 *             the finding
 	 * 
 	 * @return true if adding the external reference was succesful; otherwise
 	 *         false
@@ -336,11 +346,11 @@ public class FindingManagement {
 	 * Adds an image to the list of references of the given finding.
 	 * 
 	 * @param img
-	 *            the image
+	 *                 the image
 	 * @param fileName
-	 *            the file name
+	 *                 the file name
 	 * @param find
-	 *            the finding
+	 *                 the finding
 	 * 
 	 * @return true if adding the external reference was succesful; otherwise
 	 *         false
@@ -365,9 +375,9 @@ public class FindingManagement {
 	 * references of the given finding.
 	 * 
 	 * @param find
-	 *            the finding
+	 *             the finding
 	 * @param file
-	 *            the file
+	 *             the file
 	 */
 	public void removeExtReference(File file, Finding find) {
 		ReviewManagement revMgmt = Application.getInstance().getReviewMgmt();
@@ -382,7 +392,7 @@ public class FindingManagement {
 	 * Returns the list of aspects of the given finding.
 	 * 
 	 * @param find
-	 *            the finding
+	 *             the finding
 	 * 
 	 * @return the aspects of the given finding
 	 */
@@ -394,9 +404,9 @@ public class FindingManagement {
 	 * Adds an aspect to the given finding.
 	 * 
 	 * @param asp
-	 *            the aspects
+	 *             the aspects
 	 * @param find
-	 *            the finding
+	 *             the finding
 	 */
 	public void addAspect(Aspect asp, Finding find) {
 		String aspect = asp.getDirective() + " (" + asp.getCategory() + ")";
@@ -409,9 +419,9 @@ public class FindingManagement {
 	 * Adds an aspect to the given finding.
 	 * 
 	 * @param asp
-	 *            the aspects
+	 *             the aspects
 	 * @param find
-	 *            the finding
+	 *             the finding
 	 */
 	public void addAspect(String asp, Finding find) {
 		if (find.addAspect(asp)) {
@@ -423,9 +433,9 @@ public class FindingManagement {
 	 * Removes the aspect.
 	 * 
 	 * @param asp
-	 *            the aspect
+	 *             the aspect
 	 * @param find
-	 *            the finding
+	 *             the finding
 	 */
 	public void removeAspect(String asp, Finding find) {
 		find.removeAspect(asp);
@@ -436,7 +446,7 @@ public class FindingManagement {
 	 * Checks if all findings of the chosen protocol are complete.
 	 * 
 	 * @param prot
-	 *            the protocol
+	 *             the protocol
 	 */
 	public boolean areAllFindingsComplete(Protocol prot) {
 		for (Finding find : prot.getFindings()) {
@@ -451,9 +461,9 @@ public class FindingManagement {
 	 * Push up the given finding.
 	 * 
 	 * @param find
-	 *            the finding
+	 *             the finding
 	 * @param prot
-	 *            the protocol
+	 *             the protocol
 	 */
 	public void pushUpFinding(Finding find, Protocol prot) {
 		if (!isTopFinding(find, prot)) {
@@ -468,9 +478,9 @@ public class FindingManagement {
 	 * Push down the given finding.
 	 * 
 	 * @param find
-	 *            the finding
+	 *             the finding
 	 * @param prot
-	 *            the protocol
+	 *             the protocol
 	 */
 	public void pushDownFinding(Finding find, Protocol prot) {
 		if (!isBottomFinding(find, prot)) {
@@ -485,9 +495,9 @@ public class FindingManagement {
 	 * Push top the given finding.
 	 * 
 	 * @param find
-	 *            the finding
+	 *             the finding
 	 * @param prot
-	 *            the protocol
+	 *             the protocol
 	 */
 	public void pushTopFinding(Finding find, Protocol prot) {
 		if (!isTopFinding(find, prot)) {
@@ -502,9 +512,9 @@ public class FindingManagement {
 	 * Push bottom the given finding.
 	 * 
 	 * @param find
-	 *            the finding
+	 *             the finding
 	 * @param prot
-	 *            the protocol
+	 *             the protocol
 	 */
 	public void pushBottomFinding(Finding find, Protocol prot) {
 		if (!isTopFinding(find, prot)) {
@@ -519,9 +529,9 @@ public class FindingManagement {
 	 * Checks if the given finding is at the top.
 	 * 
 	 * @param find
-	 *            the finding
+	 *             the finding
 	 * @param prot
-	 *            the protocol
+	 *             the protocol
 	 * 
 	 * @return true, if the finding is at the top
 	 */
@@ -533,9 +543,9 @@ public class FindingManagement {
 	 * Checks if the given finding is at the bottom.
 	 * 
 	 * @param find
-	 *            the finding
+	 *             the finding
 	 * @param prot
-	 *            the protocol
+	 *             the protocol
 	 * 
 	 * @return true, if the finding is at the bottom
 	 */
